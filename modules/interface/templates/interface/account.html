@@ -1,0 +1,67 @@
+{% extends 'interface/base.html' %}
+{% block content %}
+<section class="account-intro" aria-labelledby="account-title">
+  <div class="account-welcome">
+    <p class="eyebrow">Семинар.Онлайн / Ваше пространство</p>
+    <h1 id="account-title">Личный кабинет</h1>
+    <p class="welcome-name">Здравствуйте, {{ user.full_name|default:user.username }}.</p>
+    <p class="intro-copy">Выберите помещение и удобное время для семинара. Здесь вы можете следить за статусом своих заявок и делиться впечатлениями.</p>
+    <a class="button" href="{% url 'bookings:new' %}">Оформить заявку <span aria-hidden="true">↗</span></a>
+    <p class="intro-note">Помещение · Дата и время · Способ оплаты</p>
+  </div>
+  {% include 'interface/components/slider.html' %}
+</section>
+
+<section class="booking-history" aria-labelledby="history-title">
+  <div class="section-heading"><div><p class="eyebrow">История бронирования</p><h2 id="history-title">Мои заявки</h2></div></div>
+  <div class="booking-list">
+    {% for card in booking_cards %}
+    {% with booking=card.booking %}
+    <article class="booking-card" aria-labelledby="booking-title-{{ booking.pk }}">
+      <header class="booking-card-header">
+        <div><p class="card-kicker">Заявка № {{ booking.pk }}</p><h3 id="booking-title-{{ booking.pk }}">{{ booking.room.name }}</h3></div>
+        <span class="status-badge status-{{ booking.status }}"><span class="status-dot" aria-hidden="true"></span>{{ booking.get_status_display }}</span>
+      </header>
+      <dl class="booking-facts">
+        <div><dt>Дата семинара</dt><dd>{{ booking.seminar_date|date:'d.m.Y' }}</dd></div>
+        <div><dt>Предпочтительное время</dt><dd>{{ booking.seminar_time|time:'H:i' }}</dd></div>
+        <div><dt>Способ оплаты</dt><dd>{{ booking.get_payment_method_display }}</dd></div>
+        <div><dt>Заявка создана</dt><dd>{{ booking.created_at|date:'d.m.Y' }}</dd></div>
+      </dl>
+      {% if card.reviews %}
+      <section class="reviews" aria-labelledby="reviews-title-{{ booking.pk }}">
+        <h4 id="reviews-title-{{ booking.pk }}">Ваши отзывы</h4>
+        {% for review in card.reviews %}
+        <blockquote class="review"><p class="review-text">{{ review.text }}</p><footer>{{ review.created_at|date:'d.m.Y' }}</footer></blockquote>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if card.can_review %}
+      <details class="review-disclosure">
+        <summary>Оставить отзыв <span aria-hidden="true">+</span></summary>
+        <form method="post" action="{% url 'reviews:create' booking.pk %}" class="review-form">
+          {% csrf_token %}
+          <div class="form-field">
+            {{ card.review_form.text.label_tag }}
+            {{ card.review_form.text }}
+            <p class="field-hint">До 4000 символов. Отзыв относится к этой заявке.</p>
+          </div>
+          <button type="submit">Отправить отзыв</button>
+        </form>
+      </details>
+      {% else %}
+      <p class="review-pending">Отзыв станет доступен после изменения статуса заявки администратором.</p>
+      {% endif %}
+    </article>
+    {% endwith %}
+    {% empty %}
+    <div class="empty-state">
+      <span class="empty-symbol" aria-hidden="true">＋</span>
+      <h3>У вас пока нет заявок</h3>
+      <p>Оформите первую заявку — здесь появятся выбранное помещение, дата, время и статус согласования.</p>
+      <a class="button button-secondary" href="{% url 'bookings:new' %}">Выбрать помещение</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

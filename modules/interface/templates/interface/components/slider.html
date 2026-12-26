@@ -1,0 +1,26 @@
+{% load static %}
+<section class="slider" data-slider aria-label="Семинары и совместная работа" aria-roledescription="карусель">
+  <div class="slider-stage">
+    <div class="slide" data-slide role="group" aria-roledescription="слайд" aria-label="1 из 4">
+      <img src="{% static 'interface/images/slide-1.png' %}" width="1000" height="600" alt="Групповое обсуждение за столом, тематические значки над участниками">
+    </div>
+    <div class="slide" data-slide role="group" aria-roledescription="слайд" aria-label="2 из 4" hidden>
+      <img src="{% static 'interface/images/slide-2.png' %}" width="1000" height="600" alt="Выступление перед аудиторией с графиками и диаграммами на экране">
+    </div>
+    <div class="slide" data-slide role="group" aria-roledescription="слайд" aria-label="3 из 4" hidden>
+      <img src="{% static 'interface/images/slide-3.png' %}" width="1000" height="600" alt="Пять участников за столом перед презентацией с ракетой">
+    </div>
+    <div class="slide" data-slide role="group" aria-roledescription="слайд" aria-label="4 из 4" hidden>
+      <img src="{% static 'interface/images/slide-4.png' %}" width="1000" height="600" alt="Деловые группы у презентационного стенда и стола с ноутбуком">
+    </div>
+  </div>
+  <div class="slider-toolbar" data-slider-controls hidden>
+    <div class="slider-caption"><span class="slider-label">Пространство для идей</span><span class="slider-count" data-slide-count aria-hidden="true">01 / 04</span></div>
+    <div class="slider-actions">
+      <button type="button" class="slider-pause" data-slide-pause aria-label="Приостановить автоматический показ">Пауза</button>
+      <button type="button" class="slider-arrow" data-slide-prev aria-label="Предыдущий слайд"><span aria-hidden="true">←</span></button>
+      <button type="button" class="slider-arrow" data-slide-next aria-label="Следующий слайд"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <p class="visually-hidden" data-slide-status role="status" aria-atomic="true"></p>
+</section>
