@@ -27,12 +27,12 @@ def build(name="seminar-online"):
     if not name or Path(name).name != name or name in (".", "..") or ":" in name:
         raise ValueError("Имя сборки должно быть именем одного каталога.")
     output = AREA / "output" / name
-    if not (ROOT / "docs/database/ER_Семинар_Онлайн.png").is_file():
-        raise RuntimeError("Для полного комплекта требуется фактическая ER-диаграмма docs/database/ER_Семинар_Онлайн.png.")
+    if not (ROOT / "database/ER_Семинар_Онлайн.png").is_file():
+        raise RuntimeError("Для полного комплекта требуется фактическая ER-диаграмма database/ER_Семинар_Онлайн.png.")
     if output.exists():
         raise RuntimeError("Каталог результата уже существует; прежняя версия не перезаписывается.")
     output.mkdir(parents=True)
-    for name in ("config", "modules", "infrastructure/launcher", "docs/architecture", "docs/database", "docs/operations", "licenses"):
+    for name in ("config", "modules", "infrastructure/launcher", "database", "licenses"):
         shutil.copytree(ROOT / name, output / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     for name in ("manage.py", "requirements.txt", "requirements.lock", "Запуск семинара.cmd", "infrastructure/__init__.py"):
         shutil.copy2(ROOT / name, output / name)
