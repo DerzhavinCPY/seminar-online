@@ -1,4 +1,7 @@
 {% extends "interface/base.html" %}
+{% load static %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'bookings/css/date-picker.css' %}">{% endblock %}
+{% block extra_scripts %}<script src="{% static 'bookings/js/date-picker.js' %}" defer></script>{% endblock %}
 {% block content %}
 <section class="panel">
 <h1>Управление заявками</h1>
