@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+/data/
+/static/
+/infrastructure/delivery/cache/
+/infrastructure/delivery/runtime/
+/infrastructure/delivery/vendor/
+/infrastructure/delivery/output/
+/infrastructure/delivery/test-data/

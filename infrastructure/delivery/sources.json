@@ -1,0 +1,22 @@
+{
+  "python": {
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+    "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
+    "checksum_source": "https://www.python.org/downloads/release/python-31411/",
+    "architecture": "amd64",
+    "signature": "Python Software Foundation; Authenticode Valid",
+    "sqlite": "3.50.4"
+  },
+  "packages": {
+    "source": "https://pypi.org/pypi/{name}/{version}/json",
+    "verification": "SHA-256 wheel files match PyPI metadata; exact hashes in requirements.lock",
+    "licenses": {
+      "Django": "BSD-3-Clause",
+      "asgiref": "BSD-3-Clause",
+      "sqlparse": "BSD",
+      "tzdata": "Apache-2.0",
+      "waitress": "ZPL-2.1",
+      "whitenoise": "MIT"
+    }
+  }
+}
