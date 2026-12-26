@@ -1,0 +1,13 @@
+{% extends 'interface/base.html' %}
+{% block content %}
+<section class="auth-panel">
+  <h1>Вход</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}<div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+    <button type="submit">Войти</button>
+  </form>
+  <p>Еще не зарегистрированы? <a href="{% url 'identity:register' %}">Регистрация</a></p>
+</section>
+{% endblock %}
